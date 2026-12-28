@@ -1,5 +1,5 @@
 # Joins the 26 voice-free exhibit videos into one file (tools/expo-all.sh) and publishes it as the «expo-all» release,
-# for offline playback on the exhibit screen. Linked from https://trycf.app/urate (download button) and https://trycf.app/urate/download.
+# for offline playback on the exhibit screen. Served from https://trycf.app/urate/screen/download (uploaded there by scripts/urate-site.mjs --all-in-one in the masna3 repo).
 # Stable download links (always the latest build):
 #   https://github.com/alshala7i/urate-content/releases/download/expo-all/urate-expo-all.mp4
 #   https://github.com/alshala7i/urate-content/releases/download/expo-all/urate-expo-all-720.mp4
