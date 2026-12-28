@@ -4,7 +4,17 @@
 
 الصفحة:
 
-https://alshala7i.github.io/urate-content/
+https://trycf.app/urate
+
+الصفحة ما تفتح إلا بالرقم السري. الرقم مو مكتوب هني، وصاحب الحساب يعرفه.
+
+**النشر بعد أي تعديل:** من مستودع المصنع:
+
+```
+node scripts/urate-site.mjs <مسار urate-content>
+```
+
+يرفع اللي تغيّر بس، ويوصل للصفحة على طول.
 
 ## شنو وين
 
@@ -45,7 +55,7 @@ https://alshala7i.github.io/urate-content/
 
 ## نسخة المعرض بلا تعليق صوتي — `expo/`
 
-للشاشة الطولية في المعرض (https://trycf.app/urate): نفس الفيديوهات بالموسيقى والمؤثرات وحدها.
+للشاشة الطولية في المعرض (https://trycf.app/urate/screen، بالرقم السري نفسه): نفس الفيديوهات بالموسيقى والمؤثرات وحدها.
 
 - `expo/<ID>.mp4` بدقة 1080×1920 · `expo/720/<ID>.mp4` نسخة أخف — الصورة منسوخة كما هي بلا إعادة ترميز، والصوت وحده جديد (−14 LUFS).
 - **V5–V12 · R1–R6:** الصوت مفصول بالذكاء الاصطناعي (Demucs `htdemucs_ft` — MIT) · والموسيقى كانت تنخفض تحت الكلام (ducking) فرُفعت لمستواها
@@ -59,4 +69,4 @@ https://alshala7i.github.io/urate-content/
 - يبنيه `tools/expo-all.sh` على GitHub Actions (`.github/workflows/expo-all.yml` — يدوياً أو تلقائياً مع أي تغيير في `expo/`) وينشره إصداراً:
   - https://github.com/alshala7i/urate-content/releases/download/expo-all/urate-expo-all.mp4 (1080×1920 · 60 إطار)
   - https://github.com/alshala7i/urate-content/releases/download/expo-all/urate-expo-all-720.mp4 (720×1280)
-- صفحة التحميل: https://trycf.app/urate/download (وزر في https://trycf.app/urate قبل أول لمسة).
+- صفحة التحميل: https://trycf.app/urate/screen/download (وزر في https://trycf.app/urate/screen قبل أول لمسة).

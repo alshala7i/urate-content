@@ -7,8 +7,8 @@
 <meta name="description" content="فيديوهات وكيروسيلات وبوستات لطلبة الجامعات، جاهزة للنشر مع الكابشن، ومرتبة حسب وقت الفصل.">
 <meta property="og:title" content="محتوى يوريت">
 <meta property="og:description" content="فيديوهات وكيروسيلات وبوستات لطلبة الجامعات، جاهزة للنشر مع الكابشن، ومرتبة حسب وقت الفصل.">
-<meta property="og:image" content="https://alshala7i.github.io/urate-content/og.jpg">
-<meta property="og:url" content="https://alshala7i.github.io/urate-content/">
+<meta property="og:image" content="https://trycf.app/urate/og.jpg">
+<meta property="og:url" content="https://trycf.app/urate/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F4F9">
@@ -33,7 +33,9 @@ h1,h2,h3{font-weight:900;line-height:1.2;text-wrap:balance}
 svg.i{width:1.25em;height:1.25em;fill:currentColor;flex:none}
 
 header{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;padding-block:44px 28px;overflow:clip}
-header .lg{height:52px;width:auto;margin-bottom:30px}
+header .lg{height:52px;width:auto}
+.brands{display:flex;align-items:center;gap:26px;margin-bottom:30px}
+.pw{display:grid;gap:5px;padding-inline-end:26px;border-right:1px solid var(--line);color:var(--soft);text-decoration:none;font-size:15px;font-weight:700;line-height:1}.pw img{width:200px}
 header h1{font-size:clamp(38px,4.7vw,60px);letter-spacing:-.5px;line-height:1.12}
 header p{color:var(--soft);font-size:clamp(18px,1.6vw,21px);max-width:34ch;margin-top:16px}
 .fan{position:relative;height:clamp(300px,33vw,430px)}
@@ -105,9 +107,9 @@ summary svg{transition:rotate .2s}details[open]>summary svg{rotate:-90deg}
 .pre h2{font-size:30px}.pre ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 34px}.pre b{display:block;font-weight:700}.pre li{color:var(--soft)}.pre b{color:var(--ink)}
 .old ul{list-style:none;padding:0;columns:2;column-gap:40px;margin-block:8px 20px}.old li{break-inside:avoid;padding:8px 0;color:var(--soft)}
 .old button{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:4px 0}
-footer{display:flex;align-items:center;gap:16px;padding-block:26px 44px;color:var(--soft);font-size:15.5px}footer img{height:38px;width:auto}
+footer{display:flex;align-items:center;gap:16px;padding-block:26px 44px;color:var(--soft);font-size:15.5px}footer img{width:170px}
 @media (max-width:820px){
- header{grid-template-columns:1fr;padding-block:26px 10px;gap:8px}header .lg{height:44px;margin-bottom:18px}.fan{height:72vw;max-height:430px;margin-top:18px}
+ header{grid-template-columns:1fr;padding-block:26px 10px;gap:8px}header .lg{height:44px}.brands{justify-content:space-between;gap:16px;margin-bottom:22px}.pw{padding-inline-end:0;border:0;font-size:14px}.pw img{width:clamp(150px,46vw,200px)}.fan{height:72vw;max-height:430px;margin-top:18px}
  .head{padding-block:28px 18px}.kinds{width:100%}.kinds button{flex:1;padding-inline:6px}.stage .kinds{width:auto}
  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 14px}.item h3{font-size:19px}.item p{font-size:16px}.item .cv .pl{width:42px;height:42px;font-size:16px;inset:auto auto 10px 10px}.wait{font-size:14.5px;padding-inline:10px}
  dialog{height:100dvh;border-radius:0}dialog[open]{display:block;overflow-y:auto}.stage{height:min(74dvh,640px)}.info{overflow:visible;padding:22px 18px 40px}
@@ -120,7 +122,10 @@ footer{display:flex;align-items:center;gap:16px;padding-block:26px 44px;color:va
 <div class="wrap">
  <header>
   <div>
-   <picture><source srcset="brand/logo_white.png" media="(prefers-color-scheme:dark)"><img class="lg" src="brand/logo_dark.png" alt="Urate" width="146" height="52"></picture>
+   <div class="brands">
+    <picture><source srcset="brand/logo_white.png" media="(prefers-color-scheme:dark)"><img class="lg" src="brand/logo_dark.png" alt="Urate" width="130" height="52"></picture>
+    <a class="pw" href="https://trycf.app" target="_blank" rel="noopener" dir="ltr"><span lang="en">Powered by</span><picture><source srcset="brand/factory_white.png" media="(prefers-color-scheme:dark)"><img src="brand/factory_dark.png" alt="مصنع المحتوى" width="200" height="42"></picture></a>
+   </div>
    <h1>محتوى يفيد الطالب قبل لا يعلن</h1>
    <p>كل قطعة معاها الكابشن والمقاسين، ومرتبة على وقت الفصل. وكل الفيديوهات بالموسيقى، بدون تعليق صوتي.</p>
   </div>
@@ -139,7 +144,7 @@ footer{display:flex;align-items:center;gap:16px;padding-block:26px 44px;color:va
   <li><b>الأسماء</b>لا تنشر اسم دكتور، ولا ترد بتقييم من عندك.</li>
  </ul></section>
  <section class="old"><details><summary>قطع من الدفعة الأولى انتهت<svg class="i" viewBox="0 0 256 256"><use href="#caret-left"/></svg></summary><p>ملفاتها محفوظة، بس لا تنشرها. كل وحدة ولها بديل أحدث.</p><ul id="old"></ul></details></section>
- <footer><img src="masna3-logo.png" alt="مصنع المحتوى" width="115" height="38" loading="lazy"><span>فيديوهات الدفعة الأولى صُنعت عبر تطبيق مصنع المحتوى.</span></footer>
+ <footer><picture><source srcset="brand/factory_white.png" media="(prefers-color-scheme:dark)"><img src="brand/factory_dark.png" alt="مصنع المحتوى" width="200" height="42" loading="lazy"></picture><span>فيديوهات الدفعة الأولى صُنعت عبر تطبيق مصنع المحتوى.</span></footer>
 </main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <svg style="display:none"><defs><symbol id="play" viewBox="0 0 256 256"><path d="M234.49,111.07,90.41,22.94A20,20,0,0,0,60,39.87V216.13a20,20,0,0,0,30.41,16.93l144.08-88.13a19.82,19.82,0,0,0,0-33.86ZM84,208.85V47.15L216.16,128Z"/></symbol><symbol id="copy" viewBox="0 0 256 256"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></symbol><symbol id="check" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol><symbol id="download-simple" viewBox="0 0 256 256"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol><symbol id="x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol><symbol id="caret-left" viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></symbol><symbol id="caret-right" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></symbol><symbol id="warning-circle" viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z"/></symbol></defs></svg>
