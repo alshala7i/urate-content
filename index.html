@@ -99,6 +99,7 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px)}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}summary::-webkit-details-marker{display:none}
 summary svg{transition:rotate .2s}details[open]>summary svg{rotate:-90deg}
 .say{color:var(--soft);white-space:pre-line}
+.shots{list-style:none;padding:0;color:var(--soft)}.shots li{padding-block:8px}.shots b{display:block;text-align:right;color:var(--ink)}
 
 .pre{display:grid;grid-template-columns:1fr 1.7fr;gap:20px 48px;margin-top:72px;padding-block:40px;border-top:1px solid var(--line)}
 .pre h2{font-size:30px}.pre ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 34px}.pre b{display:block;font-weight:700}.pre li{color:var(--soft)}.pre b{color:var(--ink)}
@@ -151,14 +152,14 @@ const FMT = {feed: ['انستقرام', 'instagram_4x5', '4/5', .8], tall: ['ر�
 const file = (x, f, n) => x.kind === 'video' ? `dl/vid/${x.id}_${FMT[f][1]}.mp4` : `dl/img/${x.id}_${n}_${FMT[f][1]}.jpg`;
 const cover = x => x.old ? `m/${x.id}_cover.jpg` : x.kind === 'video' ? `m/${x.id}_cover.webp` : `m/${x.id}_1.webp`;
 const slides = n => n === 1 ? 'شريحة وحدة' : n < 11 ? `${n} شرايح` : `${n} شريحة`;
-const size = x => x.kind === 'video' ? `فيديو، ${Math.round(x.dur)} ثانية` : x.kind === 'carousel' ? `كيروسيل، ${slides(x.n)}` : 'بوست';
+const size = x => x.kind === 'video' ? `${x.shots ? 'فيديو بالموسيقى' : 'فيديو'}، ${Math.round(x.dur)} ثانية` : x.kind === 'carousel' ? `كيروسيل، ${slides(x.n)}` : 'بوست';
 const text = x => `${x.cap}\n\n${x.ar.map(t => '#' + t).join(' ')}\n#Urate`;
 const latin = s => /[A-Za-z]/.test(s) && !/[\u0600-\u06FF]/.test(s);
 let phase = 'finals', kind = 'all';
 
 const card = (x, day) => `<button class="item" data-open="${x.id}" type="button"><span class="cv"><img src="${cover(x)}" alt="${x.alt?.[0] || x.title}" loading="lazy" width="540" height="675">${x.kind === 'video' ? `<span class="pl">${ic('play')}</span>` : ''}</span>${WAIT[x.status] ? `<span class="wait">${ic('warning-circle')}${WAIT[x.status]}</span>` : ''}${day ? `<span class="day">${day}</span>` : ''}<h3>${x.title}</h3><p>${x.gives}</p><small>${size(x)}</small></button>`;
 function draw() {
-  const p = PHASES.find(p => p.id === phase), ok = x => (phase === 'all' || x.phase === phase) && (kind === 'all' || x.kind === kind);
+  const p = PHASES.find(p => p.id === phase), ok = x => (phase === 'all' || x.phase === phase || x.status === phase) && (kind === 'all' || x.kind === kind);
   $('#tabs').innerHTML = [...PHASES, {id: 'all', name: 'كل المحتوى'}].map(q => `<button type="button" data-phase="${q.id}" aria-pressed="${q.id === phase}">${q.name}</button>`).join('');
   $('#kinds').innerHTML = [['all', 'الكل'], ...Object.entries(KIND)].map(([k, t]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${t}</button>`).join('');
   $('#ph').textContent = p ? p.name : 'كل المحتوى'; $('#pn').textContent = p ? `${p.when}. ${p.note}` : 'الجديد أول، وبعده اللي للحين صالح من الدفعة الأولى.';
@@ -172,11 +173,11 @@ const dlg = $('#dlg'); let cur, fmt, at;
 function open(id, push = true) {
   cur = ALL.find(x => x.id === id); if (!cur) return;
   fmt = cur.kind === 'video' ? 'tall' : 'feed'; at = 0;
-  const say = cur.say ? `<details><summary>الكلام المسموع${ic('caret-left')}</summary><p class="say">${cur.say}</p></details>` : '';
+  const say = cur.say ? `<details><summary>الكلام المسموع${ic('caret-left')}</summary><p class="say">${cur.say}</p></details>` : cur.shots ? `<details><summary>شنو يصير بالفيديو${ic('caret-left')}</summary><ol class="shots">${cur.shots.map(([a, b, t]) => `<li><b dir="ltr">${a} – ${b}</b>${t}</li>`).join('')}</ol></details>` : '';
   dlg.innerHTML = `<div class="stage"><div class="kinds" role="group" aria-label="المقاس">${Object.entries(FMT).map(([k, v]) => `<button type="button" data-fmt="${k}">${v[0]}</button>`).join('')}</div><div class="view"></div><div class="pg"></div></div>
    <div class="info"><div class="top"><div><h2 id="dt" tabindex="-1">${cur.title}</h2><p>${cur.gives}</p></div><button class="ib" type="button" data-close aria-label="إغلاق">${ic('x')}</button></div>
    ${WAIT[cur.status] ? `<div class="wait" style="margin:0">${ic('warning-circle')}${WAIT[cur.status]}</div>` : ''}
-   <div class="cap" id="cap">${cur.cap.split('\n').map(l => latin(l) ? `<span class="en">${l}</span>` : l).join('\n')}<div class="tg">${cur.ar.map(t => '#' + t).join(' ')}<span class="en">#Urate</span></div></div>
+   <div class="cap" id="cap">${cur.cap.split('\n').map(l => latin(l) ? `<span class="en">${l}</span>` : l + '\n').join('')}<div class="tg">${cur.ar.map(t => '#' + t).join(' ')}<span class="en">#Urate</span></div></div>
    <div class="act"><button class="btn a" type="button" data-copy>${ic('copy')}<span>انسخ الكابشن</span></button><button class="btn b" type="button" data-get>${ic('download-simple')}<span></span></button>${cur.kind === 'carousel' ? `<a class="btn b" data-one download>${ic('download-simple')}<span>نزّل هالشريحة بس</span></a>` : ''}</div>${say}</div>`;
   view(); if (!dlg.open) dlg.showModal(); $('#dt').focus({preventScroll: true}); dlg.scrollTop = 0; if (push) history.pushState({id}, '', '#' + id);
 }
