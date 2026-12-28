@@ -122,7 +122,7 @@ footer{display:flex;align-items:center;gap:16px;padding-block:26px 44px;color:va
   <div>
    <picture><source srcset="brand/logo_white.png" media="(prefers-color-scheme:dark)"><img class="lg" src="brand/logo_dark.png" alt="Urate" width="146" height="52"></picture>
    <h1>محتوى يفيد الطالب قبل لا يعلن</h1>
-   <p>كل قطعة معاها الكابشن والمقاسين، ومرتبة على وقت الفصل.</p>
+   <p>كل قطعة معاها الكابشن والمقاسين، ومرتبة على وقت الفصل. وكل الفيديوهات بالموسيقى، بدون تعليق صوتي.</p>
   </div>
   <div class="fan" aria-hidden="true"><img class="p" src="m/N2_1.webp" alt="" width="540" height="675"><img class="p" src="m/N5_1.webp" alt="" width="540" height="675"><img class="p" src="m/N1_1.webp" alt="" width="540" height="675" fetchpriority="high"><img class="u" src="brand/u.webp" alt="" width="420" height="455"></div>
  </header>
@@ -152,7 +152,7 @@ const FMT = {feed: ['انستقرام', 'instagram_4x5', '4/5', .8], tall: ['ر�
 const file = (x, f, n) => x.kind === 'video' ? `dl/vid/${x.id}_${FMT[f][1]}.mp4` : `dl/img/${x.id}_${n}_${FMT[f][1]}.jpg`;
 const cover = x => x.old ? `m/${x.id}_cover.jpg` : x.kind === 'video' ? `m/${x.id}_cover.webp` : `m/${x.id}_1.webp`;
 const slides = n => n === 1 ? 'شريحة وحدة' : n < 11 ? `${n} شرايح` : `${n} شريحة`;
-const size = x => x.kind === 'video' ? `${x.shots ? 'فيديو بالموسيقى' : 'فيديو'}، ${Math.round(x.dur)} ثانية` : x.kind === 'carousel' ? `كيروسيل، ${slides(x.n)}` : 'بوست';
+const size = x => x.kind === 'video' ? `فيديو، ${Math.round(x.dur)} ثانية` : x.kind === 'carousel' ? `كيروسيل، ${slides(x.n)}` : 'بوست';
 const text = x => `${x.cap}\n\n${x.ar.map(t => '#' + t).join(' ')}\n#Urate`;
 const latin = s => /[A-Za-z]/.test(s) && !/[\u0600-\u06FF]/.test(s);
 let phase = 'finals', kind = 'all';
@@ -173,7 +173,7 @@ const dlg = $('#dlg'); let cur, fmt, at;
 function open(id, push = true) {
   cur = ALL.find(x => x.id === id); if (!cur) return;
   fmt = cur.kind === 'video' ? 'tall' : 'feed'; at = 0;
-  const say = cur.say ? `<details><summary>الكلام المسموع${ic('caret-left')}</summary><p class="say">${cur.say}</p></details>` : cur.shots ? `<details><summary>شنو يصير بالفيديو${ic('caret-left')}</summary><ol class="shots">${cur.shots.map(([a, b, t]) => `<li><b dir="ltr">${a} – ${b}</b>${t}</li>`).join('')}</ol></details>` : '';
+  const say = cur.say ? `<details><summary>كلام الفيديو${ic('caret-left')}</summary><p class="say">${cur.say}</p></details>` : cur.shots ? `<details><summary>شنو يصير بالفيديو${ic('caret-left')}</summary><ol class="shots">${cur.shots.map(([a, b, t]) => `<li><b dir="ltr">${a} – ${b}</b>${t}</li>`).join('')}</ol></details>` : '';
   dlg.innerHTML = `<div class="stage"><div class="kinds" role="group" aria-label="المقاس">${Object.entries(FMT).map(([k, v]) => `<button type="button" data-fmt="${k}">${v[0]}</button>`).join('')}</div><div class="view"></div><div class="pg"></div></div>
    <div class="info"><div class="top"><div><h2 id="dt" tabindex="-1">${cur.title}</h2><p>${cur.gives}</p></div><button class="ib" type="button" data-close aria-label="إغلاق">${ic('x')}</button></div>
    ${WAIT[cur.status] ? `<div class="wait" style="margin:0">${ic('warning-circle')}${WAIT[cur.status]}</div>` : ''}
